@@ -13,6 +13,7 @@ import { useOfflineEventAthletes } from '@/hooks/useOfflineEventAthletes';
 import { OfflineSaveButton } from './OfflineSaveButton';
 import { AthleteEventHistory } from './AthleteEventHistory';
 import { AthleteRunsSection } from './AthleteRunsSection';
+import { RunsOverview } from './lines/RunsOverview';
 import { LiveScoringSection } from './LiveScoringSection';
 import { AppHeader } from './AppHeader';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -263,6 +264,9 @@ export function DashboardPage({ eventId }: DashboardPageProps) {
                 eventId={eventId}
               />
 
+              {/* 3a. Runs & Lines (archive) */}
+              <RunsOverview athleteId={currentAthlete.id} event={athletesData.event.name} />
+
               {/* 3b. Previous Runs (Videos) */}
               <AthleteRunsSection
                 athleteId={currentAthlete.id}
@@ -317,6 +321,11 @@ export function DashboardPage({ eventId }: DashboardPageProps) {
                     athleteId={currentAthlete.id}
                     eventId={eventId}
                   />
+                </div>
+
+                {/* Runs & Lines (archive) */}
+                <div className="mt-4 empty:hidden">
+                  <RunsOverview athleteId={currentAthlete.id} event={athletesData.event.name} />
                 </div>
 
                 {/* Previous Runs (Videos) Section */}

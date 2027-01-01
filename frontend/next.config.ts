@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
               // For stricter CSP, implement nonce-based approach with next/script
               "script-src 'self' 'unsafe-inline'",
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: https://liveheats.com https://liveheats.es https://www.liveheats.com https://res.cloudinary.com https://i.ytimg.com",
+              "img-src 'self' data: blob: https://liveheats.com https://liveheats.es https://www.liveheats.com https://res.cloudinary.com https://i.ytimg.com",
               "connect-src 'self' https://liveheats.com https://liveheats.es https://fwt-dashboard.onrender.com https://*.supabase.co",
               "font-src 'self'",
               "object-src 'none'",
@@ -127,7 +127,7 @@ export default async function config(phase: string): Promise<NextConfig> {
     runtimeCaching: [
       {
         // Never persist authenticated or user-specific API responses in shared caches.
-        urlPattern: /\/api\/(?:credits|profile|admin|friends|commentator-info|activity|user)(?:\/|$)/,
+        urlPattern: /\/api\/(?:credits|profile|admin|friends|commentator-info|activity|user|lines)(?:\/|$)/,
         handler: "NetworkOnly",
       },
       {

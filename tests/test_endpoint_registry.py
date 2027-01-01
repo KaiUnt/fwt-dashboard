@@ -24,7 +24,7 @@ ROUTERS_PATH = Path(__file__).parent.parent / "backend" / "routers"
 # ============================================
 # ENDPOINT REGISTRY SNAPSHOT
 # Generated from backend_api.py analysis
-# Total: 52 endpoints
+# Total: 60 endpoints
 # ============================================
 
 EXPECTED_ENDPOINTS = {
@@ -106,6 +106,15 @@ EXPECTED_ENDPOINTS = {
     ("POST", "/api/admin/athletes/sync"),
     ("GET", "/api/admin/athlete/{athlete_id}/series-rankings"),
 
+    # Lines (archive)
+    ("GET", "/api/lines/events"),
+    ("GET", "/api/lines/riders"),
+    ("GET", "/api/lines/riders/{rider_id}/overview"),
+    ("GET", "/api/lines/events/{event_code}/runs"),
+    ("GET", "/api/lines/events/{event_code}/lines"),
+    ("GET", "/api/lines/events/{event_code}/overlay/{other_code}"),
+    ("GET", "/api/lines/locations/{location_key}"),
+    ("GET", "/api/lines/images/{path:path}"),
 }
 
 

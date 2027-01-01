@@ -39,6 +39,7 @@ from backend.routers import events as events_router
 from backend.routers import event_access as event_access_router
 from backend.routers import video as video_router
 from backend.routers import livescoring as livescoring_router
+from backend.routers import lines as lines_router
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
@@ -335,6 +336,9 @@ async def sanitized_http_exception_handler(request: Request, exc: HTTPException)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
+# Compress the large run and line lists (only /api/lines/events)
+app.add_middleware(lines_router.LinesGzip, minimum_size=2000)
+
 # Enhanced CORS Setup
 allowed_origins = [
     "http://localhost:3000",  # Next.js dev server
@@ -407,6 +411,7 @@ if os.getenv("ENABLE_DEBUG_ROUTER") == "true" and os.getenv("ENVIRONMENT") == "d
 app.include_router(event_access_router.router)
 app.include_router(video_router.router)
 app.include_router(livescoring_router.router)
+app.include_router(lines_router.router)
 
 # Register events router limiter
 app.state.limiter = events_router.limiter
